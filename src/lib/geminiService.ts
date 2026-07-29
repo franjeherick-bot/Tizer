@@ -59,7 +59,7 @@ Retorne estritamente um JSON com a estrutura solicitada.
   `;
 
   const response = await ai.models.generateContent({
-    model: 'gemini-2.5-flash',
+    model: 'gemini-1.5-flash',
     contents: prompt,
     config: {
       responseMimeType: 'application/json',
@@ -123,7 +123,7 @@ Retorne estritamente um JSON.
   `;
 
   const response = await ai.models.generateContent({
-    model: 'gemini-2.5-flash',
+    model: 'gemini-1.5-flash',
     contents: prompt,
     config: {
       responseMimeType: 'application/json',
@@ -200,7 +200,7 @@ Retorne estritamente um JSON.
   `;
 
   const response = await ai.models.generateContent({
-    model: 'gemini-2.5-flash',
+    model: 'gemini-1.5-flash',
     contents: prompt,
     config: {
       responseMimeType: 'application/json',
@@ -272,7 +272,7 @@ Nunca prescreva dosagens ou medicamentos por conta própria; sempre recomende co
   ];
 
   const response = await ai.models.generateContent({
-    model: 'gemini-2.5-flash',
+    model: 'gemini-1.5-flash',
     contents: contents,
     config: {
       systemInstruction,
@@ -289,7 +289,7 @@ export async function generateQuickTip(promptText: string): Promise<string> {
   const ai = getGeminiClient();
 
   const response = await ai.models.generateContent({
-    model: 'gemini-2.5-flash',
+    model: 'gemini-1.5-flash',
     contents: promptText,
     config: {
       systemInstruction: 'Você é um assistente de saúde amigável para pacientes em uso de Tirzepatida. Responda em no máximo 3 frases concisas e motivadoras.',
