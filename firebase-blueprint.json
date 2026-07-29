@@ -1,0 +1,70 @@
+{
+  "entities": {
+    "User": {
+      "collectionName": "users",
+      "fields": {
+        "uid": { "type": "string" },
+        "name": { "type": "string" },
+        "initialWeightKg": { "type": "number" },
+        "targetWeightKg": { "type": "number" },
+        "heightCm": { "type": "number" },
+        "startingDoseMg": { "type": "number" },
+        "currentDoseMg": { "type": "number" },
+        "weeklyTargetKg": { "type": "number" },
+        "injectionDayOfWeek": { "type": "number" },
+        "waterGoalMl": { "type": "number" },
+        "dailyProteinGoalG": { "type": "number" },
+        "startDate": { "type": "string" },
+        "waterAmountMl": { "type": "number" }
+      }
+    },
+    "InjectionLog": {
+      "collectionName": "users/{userId}/injections",
+      "fields": {
+        "date": { "type": "string" },
+        "time": { "type": "string" },
+        "doseMg": { "type": "number" },
+        "site": { "type": "string" },
+        "notes": { "type": "string" }
+      }
+    },
+    "WeightLog": {
+      "collectionName": "users/{userId}/weights",
+      "fields": {
+        "date": { "type": "string" },
+        "weightKg": { "type": "number" },
+        "waistCm": { "type": "number" },
+        "hipCm": { "type": "number" },
+        "chestCm": { "type": "number" },
+        "notes": { "type": "string" }
+      }
+    },
+    "SymptomLog": {
+      "collectionName": "users/{userId}/symptoms",
+      "fields": {
+        "date": { "type": "string" },
+        "nausea": { "type": "number" },
+        "constipation": { "type": "number" },
+        "heartburn": { "type": "number" },
+        "fatigue": { "type": "number" },
+        "headache": { "type": "number" },
+        "appetiteSuppression": { "type": "number" },
+        "mood": { "type": "string" },
+        "notes": { "type": "string" }
+      }
+    },
+    "MealItem": {
+      "collectionName": "users/{userId}/meals",
+      "fields": {
+        "time": { "type": "string" },
+        "name": { "type": "string" },
+        "calories": { "type": "number" },
+        "proteinG": { "type": "number" },
+        "carbsG": { "type": "number" },
+        "fatsG": { "type": "number" },
+        "category": { "type": "string" },
+        "notes": { "type": "string" }
+      }
+    }
+  }
+}

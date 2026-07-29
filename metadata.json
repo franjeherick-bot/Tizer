@@ -1,0 +1,6 @@
+{
+  "name": "TirzeTrack - Monitor de Tirzepatida & Nutrição IA",
+  "description": "Aplicativo completo para monitorar injeções de tirzepatida, sintomas, perda de peso semanal, hidratação, refeições e obter orientações nutricionais e de exercícios com IA.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
