@@ -15,6 +15,7 @@ import {
   Loader2
 } from 'lucide-react';
 import { MealItem, UserProfile } from '../types';
+import { estimateMealMacros } from '../lib/geminiService';
 
 interface MealAndWaterTrackerProps {
   todayMeals: MealItem[];
@@ -88,12 +89,7 @@ export const MealAndWaterTracker: React.FC<MealAndWaterTrackerProps> = ({
     if (!calories && !proteinG && !carbsG && !fatsG) {
       setIsAnalyzingAi(true);
       try {
-        const response = await fetch('/api/ai/estimate-meal', {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ mealDescription: name, category }),
-        });
-        const data = await response.json();
+        const data = await estimateMealMacros(name, category);
         if (data.calories) finalCal = Math.round(data.calories);
         if (data.proteinG) finalProt = Math.round(data.proteinG * 10) / 10;
         if (data.carbsG) finalCarb = Math.round(data.carbsG * 10) / 10;

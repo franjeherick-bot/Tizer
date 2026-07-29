@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { Sparkles, AlertCircle, CheckCircle2, ArrowRight, RefreshCw, Syringe, Scale, Droplets, Utensils, Smile } from 'lucide-react';
 import { UserProfile, InjectionLog, WeightLog, SymptomLog, MealItem } from '../types';
+import { generateQuickTip } from '../lib/geminiService';
 
 interface AiSmartChecklistProps {
   userProfile: UserProfile;
@@ -137,15 +138,9 @@ export const AiSmartChecklist: React.FC<AiSmartChecklistProps> = ({
     setAiTipText(null);
     try {
       const missingSummary = itemsToFill.map(i => i.title).join(', ');
-      const response = await fetch('/api/ai/chat', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          message: `Dê uma dica rápida, motivadora e direta (máximo 3 frases) para o paciente ${userProfile.name} em tratamento com Tirzepatida (${userProfile.currentDoseMg}mg). Situação de hoje: Consumo de proteína=${totalProtein}g/${userProfile.dailyProteinGoalG}g, Água=${waterAmountMl}ml/${userProfile.waterGoalMl}ml. Itens pendentes: ${missingSummary || 'Tudo em dia!'}`,
-        }),
-      });
-      const data = await response.json();
-      setAiTipText(data.text || 'Mantenha o foco na hidratação e no consumo adequado de proteínas para proteger a sua massa muscular!');
+      const promptText = `Dê uma dica rápida, motivadora e direta (máximo 3 frases) para o paciente ${userProfile.name} em tratamento com Tirzepatida (${userProfile.currentDoseMg}mg). Situação de hoje: Consumo de proteína=${totalProtein}g/${userProfile.dailyProteinGoalG}g, Água=${waterAmountMl}ml/${userProfile.waterGoalMl}ml. Itens pendentes: ${missingSummary || 'Tudo em dia!'}`;
+      const tip = await generateQuickTip(promptText);
+      setAiTipText(tip);
     } catch (err) {
       setAiTipText('Dica IA: Beba um copo de água agora e priorize proteínas magras na sua próxima refeição para manter a energia e saciedade!');
     } finally {

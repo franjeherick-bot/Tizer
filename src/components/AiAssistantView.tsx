@@ -21,6 +21,7 @@ import {
   AINutritionAnalysis, 
   AIWorkoutPlan 
 } from '../types';
+import { analyzeNutrition, suggestWorkout, generateAiChatResponse } from '../lib/geminiService';
 
 interface AiAssistantViewProps {
   userProfile: UserProfile;
@@ -63,23 +64,12 @@ export const AiAssistantView: React.FC<AiAssistantViewProps> = ({
     setLoadingNutrition(true);
     setNutritionError('');
     try {
-      const response = await fetch('/api/ai/analyze-nutrition', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          meals: todayMeals,
-          weightLogs,
-          symptomLogs,
-          userProfile,
-        }),
+      const data = await analyzeNutrition({
+        meals: todayMeals,
+        weightLogs,
+        symptomLogs,
+        userProfile,
       });
-
-      if (!response.ok) {
-        const errData = await response.json();
-        throw new Error(errData.error || 'Erro ao realizar análise.');
-      }
-
-      const data = await response.json();
       setNutritionAnalysis(data);
     } catch (err: any) {
       setNutritionError(err.message || 'Ocorreu um erro ao comunicar com a IA.');
@@ -94,22 +84,11 @@ export const AiAssistantView: React.FC<AiAssistantViewProps> = ({
     setWorkoutError('');
     try {
       const latestSymptom = symptomLogs.length > 0 ? symptomLogs[symptomLogs.length - 1] : null;
-      const response = await fetch('/api/ai/suggest-workout', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          energyLevel,
-          symptoms: latestSymptom,
-          userProfile,
-        }),
+      const data = await suggestWorkout({
+        energyLevel,
+        symptoms: latestSymptom,
+        userProfile,
       });
-
-      if (!response.ok) {
-        const errData = await response.json();
-        throw new Error(errData.error || 'Erro ao gerar treino.');
-      }
-
-      const data = await response.json();
       setWorkoutPlan(data);
     } catch (err: any) {
       setWorkoutError(err.message || 'Ocorreu um erro ao gerar sugestões de treino.');
@@ -130,25 +109,12 @@ export const AiAssistantView: React.FC<AiAssistantViewProps> = ({
     setLoadingChat(true);
 
     try {
-      const response = await fetch('/api/ai/chat', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          message: userText,
-          conversationHistory: newHistory.slice(0, -1),
-        }),
-      });
-
-      const data = await response.json();
-      if (!response.ok) {
-        throw new Error(data.error || 'Erro no chat');
-      }
-
-      setChatMessages((prev) => [...prev, { role: 'assistant', text: data.text }]);
+      const replyText = await generateAiChatResponse(userText, newHistory.slice(0, -1));
+      setChatMessages((prev) => [...prev, { role: 'assistant', text: replyText }]);
     } catch (err: any) {
       setChatMessages((prev) => [
         ...prev,
-        { role: 'assistant', text: 'Desculpe, não consegui obter a resposta agora. Tente novamente em instantes.' },
+        { role: 'assistant', text: 'Desculpe, não consegui obter a resposta agora. Verifique sua chave da API do Gemini.' },
       ]);
     } finally {
       setLoadingChat(false);
