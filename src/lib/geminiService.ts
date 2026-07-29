@@ -24,7 +24,14 @@ export function getGeminiClient() {
       'Chave da API do Gemini não configurada. Defina VITE_GEMINI_API_KEY nas variáveis de ambiente da Vercel ou no arquivo .env!'
     );
   }
-  return new GoogleGenAI({ apiKey });
+  return new GoogleGenAI({
+    apiKey,
+    httpOptions: {
+      headers: {
+        'User-Agent': 'aistudio-build',
+      },
+    },
+  });
 }
 
 /**
@@ -59,7 +66,7 @@ Retorne estritamente um JSON com a estrutura solicitada.
   `;
 
   const response = await ai.models.generateContent({
-    model: 'gemini-1.5-flash',
+    model: 'gemini-3.6-flash',
     contents: prompt,
     config: {
       responseMimeType: 'application/json',
@@ -123,7 +130,7 @@ Retorne estritamente um JSON.
   `;
 
   const response = await ai.models.generateContent({
-    model: 'gemini-1.5-flash',
+    model: 'gemini-3.6-flash',
     contents: prompt,
     config: {
       responseMimeType: 'application/json',
@@ -200,7 +207,7 @@ Retorne estritamente um JSON.
   `;
 
   const response = await ai.models.generateContent({
-    model: 'gemini-1.5-flash',
+    model: 'gemini-3.6-flash',
     contents: prompt,
     config: {
       responseMimeType: 'application/json',
@@ -272,7 +279,7 @@ Nunca prescreva dosagens ou medicamentos por conta própria; sempre recomende co
   ];
 
   const response = await ai.models.generateContent({
-    model: 'gemini-1.5-flash',
+    model: 'gemini-3.6-flash',
     contents: contents,
     config: {
       systemInstruction,
@@ -289,7 +296,7 @@ export async function generateQuickTip(promptText: string): Promise<string> {
   const ai = getGeminiClient();
 
   const response = await ai.models.generateContent({
-    model: 'gemini-1.5-flash',
+    model: 'gemini-3.6-flash',
     contents: promptText,
     config: {
       systemInstruction: 'Você é um assistente de saúde amigável para pacientes em uso de Tirzepatida. Responda em no máximo 3 frases concisas e motivadoras.',
